@@ -27,6 +27,10 @@ body {
   overflow: hidden;
 }
 
+img {
+  max-width: 100%;
+}
+
 .page::before { content:''; position:absolute; inset:8mm; border:1px solid #d4af6a; pointer-events:none; }
 .page::after  { content:''; position:absolute; inset:11mm; border:0.4px solid #e8d9aa; pointer-events:none; }
 
@@ -177,6 +181,100 @@ body {
 .bg-sage   { background:#f3f9f4; }
 .bg-blush  { background:#fef7fb; }
 .bg-butter { background:#fefce8; }
+
+
+/* ── Responsive Design ── */
+@media screen and (max-width: 900px) {
+
+  body {
+    background: #fffef9;
+    padding: 0;
+  }
+
+  .page {
+    width: 100%;
+    min-height: auto;
+    margin: 0 auto 20px;
+    padding: 20px 16px;
+    border-radius: 0;
+  }
+
+  .main-title {
+    font-size: 42px;
+    line-height: 1.15;
+  }
+
+  .title-verse {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .cs p {
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .card p {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .planet-row,
+  .g2,
+  .g3,
+  .g4,
+  .chakra-grid-4,
+  .chakra-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .ph-title {
+    font-size: 22px;
+  }
+
+  .paff {
+    font-size: 16px;
+  }
+
+  .caff {
+    font-size: 15px;
+  }
+
+  .decree p {
+    font-size: 24px !important;
+    line-height: 1.9 !important;
+  }
+
+}
+
+/* ── Extra Small Phones ── */
+@media screen and (max-width: 480px) {
+
+  .main-title {
+    font-size: 34px;
+  }
+
+  .title-verse {
+    font-size: 16px;
+  }
+
+  .card p,
+  .cs p,
+  .paff,
+  .caff {
+    font-size: 15px;
+  }
+
+  .slabel-text {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .decree p {
+    font-size: 20px !important;
+  }
+
+}
 
 @media print {
   body { background:#fffef9; margin:0; }
