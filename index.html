@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Affirmations Poster — Large Print A4</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Josefin+Sans:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: #ddd5c4;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* A4 = 210 × 297 mm */
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 10mm auto;
+  background: #fffef9;
+  padding: 18mm 16mm 16mm;
+  position: relative;
+  page-break-after: always;
+  overflow: hidden;
+}
+
+.page::before { content:''; position:absolute; inset:8mm; border:1px solid #d4af6a; pointer-events:none; }
+.page::after  { content:''; position:absolute; inset:11mm; border:0.4px solid #e8d9aa; pointer-events:none; }
+
+/* ── Rainbow strips ── */
+.strip   { display:flex; height:7px; border-radius:4px; overflow:hidden; margin-bottom:10mm; }
+.strip-b { display:flex; height:6px; border-radius:4px; overflow:hidden; margin-top:9mm; }
+.strip span, .strip-b span { flex:1; }
+
+/* ── Title block ── */
+.title-block { text-align:center; margin-bottom:10mm; }
+.ornament {
+  font-family:'Josefin Sans',sans-serif;
+  font-size:16px; color:#c9a84c;
+  letter-spacing:16px; display:block; margin-bottom:5mm;
+}
+.main-title {
+  font-family:'Playfair Display',serif;
+  font-size:62px; font-weight:900;
+  color:#1a0e00; line-height:1.2;
+  margin-bottom:4mm;
+}
+.main-title span { color:#b8860b; font-style:italic; }
+.title-rule { width:100px; height:1.5px; background:#c9a84c; margin:4mm auto; }
+.title-verse {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px; font-style:italic;
+  color:#7a5c1e; font-weight:600;
+  line-height:1.85;
+}
+
+/* ── Section label ── */
+.slabel { display:flex; align-items:center; gap:10px; margin:7mm 0 4mm; }
+.slabel-line { flex:1; height:0.6px; background:linear-gradient(90deg,transparent,#d4b96a,transparent); }
+.slabel-text {
+  font-family:'Josefin Sans',sans-serif;
+  font-size:11px; font-weight:600; letter-spacing:4px;
+  color:#9a7428; text-transform:uppercase; white-space:nowrap;
+}
+
+/* ── Centre statement ── */
+.cs { text-align:center; padding:7mm 8mm; border-radius:3px; margin-bottom:3mm; }
+.cs p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px; font-style:italic;
+  font-weight:600; line-height:1.9; color:#1a0e00;
+}
+.cs p strong { font-style:normal; font-weight:700; color:#7c4d00; }
+
+/* ── Grids ── */
+.g2 { display:grid; grid-template-columns:1fr 1fr; gap:3mm; margin-bottom:2mm; }
+.g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; margin-bottom:2mm; }
+.g4 { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:3mm; margin-bottom:2mm; }
+
+/* ── Cards ── */
+.card {
+  padding:6mm 7mm; border-radius:3px; border:0.5px solid rgba(0,0,0,0.09);
+  display:flex; align-items:center; justify-content:center;
+}
+.card p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px; line-height:1.75; color:#1a0e00; font-weight:500;
+  text-align:justify; width:100%;
+}
+.card p strong { font-weight:700; font-style:italic; }
+
+/* ── Chakra cards (4+3 wrap layout) ── */
+.chakra-grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-bottom:3mm; }
+.chakra-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-bottom:2mm; }
+
+.cc {
+  border-radius:4px;
+  padding:5mm 4mm 5mm;
+  text-align:center;
+  border:0.5px solid rgba(0,0,0,0.09);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.cdot {
+  width:36px; height:36px; border-radius:50%;
+  margin:0 auto 3mm;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Josefin Sans',sans-serif;
+  font-size:12px; font-weight:700; color:#fff;
+}
+.cname {
+  font-family:'Josefin Sans',sans-serif;
+  font-size:9px; letter-spacing:1.5px;
+  color:#7a5c1e; margin-bottom:3mm;
+  text-transform:uppercase; font-weight:600;
+}
+.caff {
+  font-family:'Cormorant Garamond',serif;
+  font-size:14px; line-height:1.6;
+  color:#2a1600; font-style:italic; font-weight:500;
+  text-align:justify;
+}
+
+/* ── Planet grid ── */
+.planet-row { display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin:2mm 0; }
+.pc { border-radius:3px; padding:5mm 5.5mm; border:0.5px solid rgba(0,0,0,0.09); }
+.pname {
+  font-family:'Josefin Sans',sans-serif;
+  font-size:9px; letter-spacing:1.5px;
+  color:#7c5a00; text-transform:uppercase;
+  font-weight:600; margin-bottom:2.5mm;
+}
+.paff {
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px; line-height:1.7; color:#1a0e00; font-weight:500;
+}
+
+/* ── Decree ── */
+.decree {
+  text-align:center;
+  padding:8mm 12mm;
+  border-top:1px solid #e2cfa0;
+  border-bottom:1px solid #e2cfa0;
+  margin:5mm 0 0;
+}
+.decree p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px; font-style:italic;
+  font-weight:600; color:#1a0e00; line-height:2.2;
+}
+.decree p strong { font-style:normal; font-weight:700; color:#9a6800; }
+.decree-rule { width:55px; height:1.5px; background:#c9a84c; margin:4mm auto 0; }
+
+/* ── Continuation page header ── */
+.ph { text-align:center; margin-bottom:7mm; padding-bottom:5mm; border-bottom:0.7px solid #e2cfa0; }
+.ph-title {
+  font-family:'Playfair Display',serif;
+  font-size:26px; font-weight:900; color:#1a0e00;
+}
+.ph-title span { color:#b8860b; font-style:italic; }
+.ph-sub {
+  font-family:'Josefin Sans',sans-serif;
+  font-size:9px; letter-spacing:5px;
+  color:#9a7428; margin-top:2mm; text-transform:uppercase;
+}
+
+/* ── Background tints ── */
+.bg-cream  { background:#fffbf0; }
+.bg-mint   { background:#f2fdf6; }
+.bg-lav    { background:#f6f4ff; }
+.bg-rose   { background:#fff2f5; }
+.bg-sky    { background:#f0f7ff; }
+.bg-peach  { background:#fff8f2; }
+.bg-lilac  { background:#fdf5ff; }
+.bg-sage   { background:#f3f9f4; }
+.bg-blush  { background:#fef7fb; }
+.bg-butter { background:#fefce8; }
+
+@media print {
+  body { background:#fffef9; margin:0; }
+  .page { margin:0; width:210mm; min-height:297mm; page-break-after:always; box-shadow:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ PAGE 1 — Title + Wealth ══ -->
+<div class="page">
+  <div class="strip">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+
+  <div class="title-block">
+    <span class="ornament">✦ &nbsp; ✦ &nbsp; ✦</span>
+    <div class="main-title">I Am <span>Wealthy,</span><br><span>Healthy,</span> Loved<br>&amp; <span>Celebrated</span></div>
+    <div class="title-rule"></div>
+    <div class="title-verse">
+      I am money. I am success. I am health. I am love.<br>
+      I am the Universe's most beloved and richly rewarded child.
+    </div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Wealth &amp; New Money</div><div class="slabel-line"></div></div>
+  <div class="g2">
+    <div class="card bg-cream"><p>Money flows to me <strong>constantly and joyfully</strong> from expected and unexpected sources every single day.</p></div>
+    <div class="card bg-cream"><p>Brand new <strong>streams of income are here now,</strong> arriving in the most surprising and wonderful ways.</p></div>
+    <div class="card bg-cream"><p>Wealth chooses me. Wealth <strong>belongs to me.</strong> I am a natural, permanent home for great financial wealth.</p></div>
+    <div class="card bg-cream"><p>My income grows <strong>infinitely and rapidly.</strong> Each day I am measurably, visibly richer than the day before.</p></div>
+  </div>
+
+  <div class="strip-b">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+</div>
+
+<!-- ══ PAGE 2 — Success + Luxury ══ -->
+<div class="page">
+  <div class="strip">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+  <div class="ph">
+    <div class="ph-title">I Am <span>Wealthy, Healthy,</span> Loved &amp; <span>Celebrated</span></div>
+    <div class="ph-sub">✦ &nbsp; Continued &nbsp; ✦</div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Success &amp; New Ventures</div><div class="slabel-line"></div></div>
+  <div class="g2">
+    <div class="card bg-mint"><p>Every venture I begin <strong>flourishes, thrives, and brings great wealth.</strong> Success is the only outcome I know.</p></div>
+    <div class="card bg-mint"><p>I am opportunity itself. <strong>Winning doors open for me</strong> at exactly the right moment, every single time.</p></div>
+    <div class="card bg-mint"><p>Profitable opportunities <strong>find me, choose me, and land fully in my hands</strong> — right now, completely.</p></div>
+    <div class="card bg-mint"><p>I am surrounded by <strong>wealthy, powerful, visionary people</strong> who elevate, celebrate, and invest in me.</p></div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Luxury &amp; Our Circle</div><div class="slabel-line"></div></div>
+  <div class="cs bg-butter">
+    <p>I attract <strong>luxury, elegance, and the finest of everything</strong> into my life.<br>My circle is made of <strong>successful, wealthy, generous, and visionary souls.</strong></p>
+  </div>
+  <div class="g3">
+    <div class="card bg-butter"><p>Luxury is my natural standard. <strong>The finest homes, experiences, and things</strong> belong in my life and I claim them now.</p></div>
+    <div class="card bg-butter"><p>Highly successful people <strong>seek my company, trust my vision,</strong> and choose to grow alongside me always.</p></div>
+    <div class="card bg-butter"><p>My social circle is rich, generous, <strong>celebrated, and constantly opening</strong> new doors of wealth and opportunity.</p></div>
+  </div>
+
+  <div class="strip-b">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+</div>
+
+<!-- ══ PAGE 3 — Energy + Fame + Universe ══ -->
+<div class="page">
+  <div class="strip">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+  <div class="ph">
+    <div class="ph-title">I Am <span>Wealthy, Healthy,</span> Loved &amp; <span>Celebrated</span></div>
+    <div class="ph-sub">✦ &nbsp; Continued &nbsp; ✦</div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Energy in Full Flow</div><div class="slabel-line"></div></div>
+  <div class="g3">
+    <div class="card bg-peach"><p>All energy in my life, my home, and my body <strong>moves freely, powerfully, and with purpose</strong> right now.</p></div>
+    <div class="card bg-peach"><p>I am <strong>radiant, alive, and electrically energised.</strong> Every cell of my body hums with pure powerful vitality.</p></div>
+    <div class="card bg-peach"><p>I am <strong>motivated, clear, and unstoppable.</strong> I move forward with speed, lightness, and total certainty.</p></div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Fame &amp; Recognition</div><div class="slabel-line"></div></div>
+  <div class="g2">
+    <div class="card bg-lav"><p>My name, my work, and my gifts <strong>reach millions of people</strong> right now, powerfully and permanently.</p></div>
+    <div class="card bg-lav"><p>I share my brilliance boldly and the world <strong>celebrates me, honours me, and rewards me</strong> richly and often.</p></div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Universe Love</div><div class="slabel-line"></div></div>
+  <div class="cs bg-blush">
+    <p>The Universe <strong>loves me completely, chooses me always,</strong><br>and is fully, joyfully committed to my wealth, health, and happiness.</p>
+  </div>
+  <div class="g3">
+    <div class="card bg-blush"><p>The Universe sees me, <strong>hears every desire of my heart,</strong> and delivers it to me with love and perfect speed.</p></div>
+    <div class="card bg-blush"><p>I am the <strong>Universe's beloved child.</strong> Everything I need and desire comes to me immediately and completely.</p></div>
+    <div class="card bg-blush"><p>The Universe and I are <strong>one. Its power is my power.</strong> Its wealth is my wealth. Its love is my love.</p></div>
+  </div>
+
+  <div class="strip-b">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+</div>
+
+<!-- ══ PAGE 4 — Receiving + Gratitude ══ -->
+<div class="page">
+  <div class="strip">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+  <div class="ph">
+    <div class="ph-title">I Am <span>Wealthy, Healthy,</span> Loved &amp; <span>Celebrated</span></div>
+    <div class="ph-sub">✦ &nbsp; Continued &nbsp; ✦</div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Receiving &amp; Manifestation</div><div class="slabel-line"></div></div>
+  <div class="cs bg-rose">
+    <p>I am <strong>open, ready, and worthy</strong> to receive wealth, love, and success beyond my greatest expectations.<br>It is here. It is mine. <strong>It is done.</strong></p>
+  </div>
+  <div class="g2">
+    <div class="card bg-rose"><p>Everything I desire is <strong>mine now.</strong> I claim it fully, joyfully, and with complete and total certainty.</p></div>
+    <div class="card bg-rose"><p>The Universe is <strong>always delivering for me,</strong> always on my side, always working to bring me more wealth and joy.</p></div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Gratitude</div><div class="slabel-line"></div></div>
+  <div class="g3">
+    <div class="card bg-sky"><p>I am <strong>deeply grateful</strong> for this day, my breath, my life — full of wealth, joy, and beautiful possibility.</p></div>
+    <div class="card bg-sky"><p>Thank you for my family, my home, and my strong healthy body. I am <strong>deeply, visibly, and measurably blessed.</strong></p></div>
+    <div class="card bg-sky"><p>I give thanks for every rupee, every opportunity, every door that opens, and every <strong>moment of pure joy that is mine now.</strong></p></div>
+  </div>
+
+  <div class="strip-b">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+</div>
+
+<!-- ══ PAGE 5 — Chakras (4+3) + Planets ══ -->
+<div class="page">
+  <div class="strip">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+  <div class="ph">
+    <div class="ph-title">I Am <span>Wealthy, Healthy,</span> Loved &amp; <span>Celebrated</span></div>
+    <div class="ph-sub">✦ &nbsp; Continued &nbsp; ✦</div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">7 Chakras — Fully Activated</div><div class="slabel-line"></div></div>
+
+  <!-- Row 1: 4 chakras -->
+  <div class="chakra-grid-4">
+    <div class="cc" style="background:#fff1f1">
+      <div class="cdot" style="background:#e53e3e">M</div>
+      <div class="cname">Muladhara</div>
+      <div class="caff">I am safe, secure, and rooted in financial wealth and total stability.</div>
+    </div>
+    <div class="cc" style="background:#fff5ee">
+      <div class="cdot" style="background:#ed8936">S</div>
+      <div class="cname">Svadhisthana</div>
+      <div class="caff">I create with joy. My passion and pleasure fuel powerful, wealthy results.</div>
+    </div>
+    <div class="cc" style="background:#fffff0">
+      <div class="cdot" style="background:#d69e2e">M</div>
+      <div class="cname">Manipura</div>
+      <div class="caff">I am powerful, confident, and fully worthy of all wealth and success.</div>
+    </div>
+    <div class="cc" style="background:#f0fff4">
+      <div class="cdot" style="background:#38a169">A</div>
+      <div class="cname">Anahata</div>
+      <div class="caff">My heart is wide open. I give love freely and receive it completely.</div>
+    </div>
+  </div>
+
+  <!-- Row 2: 3 chakras (centred) -->
+  <div class="chakra-grid-3">
+    <div class="cc" style="background:#ebf8ff">
+      <div class="cdot" style="background:#3182ce">V</div>
+      <div class="cname">Vishuddha</div>
+      <div class="caff">I speak truth boldly. My words create wealth and open every door for me.</div>
+    </div>
+    <div class="cc" style="background:#f5f3ff">
+      <div class="cdot" style="background:#6b46c1">A</div>
+      <div class="cname">Ajna</div>
+      <div class="caff">My intuition guides me unerringly to wealth and perfect decisions, always.</div>
+    </div>
+    <div class="cc" style="background:#fdf4ff">
+      <div class="cdot" style="background:#9f7aea">S</div>
+      <div class="cname">Sahasrara</div>
+      <div class="caff">I am one with the Universe. Its infinite wealth flows freely through me.</div>
+    </div>
+  </div>
+
+  <div class="slabel"><div class="slabel-line"></div><div class="slabel-text">Planetary Blessings</div><div class="slabel-line"></div></div>
+  <div class="planet-row">
+    <div class="pc bg-cream">
+      <div class="pname">Sun — Power &amp; Soul</div>
+      <div class="paff">I radiate confidence and divine authority. I am the light, the leader, and the success in every room I enter.</div>
+    </div>
+    <div class="pc bg-lilac">
+      <div class="pname">Moon — Intuition</div>
+      <div class="paff">My intuition is sharp, clear, and true. It always leads me to wealth, joy, and right decisions.</div>
+    </div>
+    <div class="pc bg-cream">
+      <div class="pname">Jupiter — Expansion</div>
+      <div class="paff">Jupiter multiplies every rupee, every deal, every blessing. My wealth and wisdom expand endlessly.</div>
+    </div>
+    <div class="pc bg-rose">
+      <div class="pname">Venus — Wealth &amp; Love</div>
+      <div class="paff">Venus showers me with money, beauty, deep love, luxury, and magnetic charm every single day.</div>
+    </div>
+    <div class="pc bg-peach">
+      <div class="pname">Mars — Action</div>
+      <div class="paff">I act with bold courage and unstoppable drive. Mars fuels every win, every deal, and every victory.</div>
+    </div>
+    <div class="pc bg-sky">
+      <div class="pname">Mercury — Clarity</div>
+      <div class="paff">My mind is razor sharp. Every word I speak and every idea I act on creates real, measurable results.</div>
+    </div>
+    <div class="pc bg-sage">
+      <div class="pname">Saturn — Structure</div>
+      <div class="paff">Saturn rewards my consistency. My wealth is structured, permanent, lasting, and generational.</div>
+    </div>
+    <div class="pc bg-lilac">
+      <div class="pname">Rahu — Opportunity</div>
+      <div class="paff">Rahu opens extraordinary, unexpected doors for me. I rise rapidly to heights beyond imagination.</div>
+    </div>
+  </div>
+
+  <div class="strip-b">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+</div>
+
+<!-- ══ PAGE 6 — Decree ══ -->
+<div class="page">
+  <div class="strip">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+
+  <div style="display:flex; flex-direction:column; justify-content:center; align-items:center; height:calc(297mm - 56mm); text-align:center;">
+    <div style="font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:6px; color:#c9a84c; text-transform:uppercase; margin-bottom:8mm;">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <div style="font-family:'Josefin Sans',sans-serif; font-size:13px; letter-spacing:5px; color:#9a7428; text-transform:uppercase; margin-bottom:10mm;">Our Decree</div>
+    <div style="width:80px; height:1.5px; background:#c9a84c; margin-bottom:10mm;"></div>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:30px; font-style:italic; font-weight:600; color:#1a0e00; line-height:2.3; max-width:160mm;">
+      We are <strong style="font-style:normal; color:#9a6800;">healthy, strong,<br>joyful, and whole.</strong><br>
+      We are <strong style="font-style:normal; color:#9a6800;">wealthy, successful,<br>celebrated, and deeply loved.</strong><br>
+      Our home overflows with<br><strong style="font-style:normal; color:#9a6800;">money, laughter, health, and grace.</strong><br>
+      Everything always works out<br><strong style="font-style:normal; color:#9a6800;">beautifully, perfectly, and completely</strong><br>for our family.
+    </p>
+    <div style="width:80px; height:1.5px; background:#c9a84c; margin-top:10mm;"></div>
+    <div style="font-family:'Josefin Sans',sans-serif; font-size:10px; letter-spacing:6px; color:#c9a84c; margin-top:8mm;">✦ &nbsp; ✦ &nbsp; ✦</div>
+  </div>
+
+  <div class="strip-b">
+    <span style="background:#ef4444"></span><span style="background:#f97316"></span>
+    <span style="background:#eab308"></span><span style="background:#22c55e"></span>
+    <span style="background:#3b82f6"></span><span style="background:#6366f1"></span>
+    <span style="background:#a855f7"></span>
+  </div>
+</div>
+
+</body>
+</html>
